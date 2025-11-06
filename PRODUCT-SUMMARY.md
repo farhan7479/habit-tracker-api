@@ -132,37 +132,12 @@ Just set your environment variables and go.
 ## What's Included
 
 - Complete working API
-- Docker setup for dev and prod
+- Docker setup 
 - Comprehensive documentation
 - Postman collection
 - Example .env file
 - Clean, maintainable code
 
-## Future Ideas
 
-Could add:
-- Email verification
-- Password reset
-- Weekly habits with custom days
-- Statistics dashboard
-- Social features (share with friends)
-- Mobile app integration
 
-But keeps it simple for now.
 
-## The Bottom Line
-
-A solid, working habit tracker API that does what it should:
-- Easy to run (Docker or local)
-- Easy to understand (clean code)
-- Easy to extend (MVC structure)
-- Ready for production (security + error handling)
-
-Built in TypeScript, follows best practices, no unnecessary complexity.
-
----
-
-**Time to complete**: 3 days  
-**Lines of code**: ~1000  
-**Dependencies**: Minimal and well-known  
-**Status**: Ready to use
