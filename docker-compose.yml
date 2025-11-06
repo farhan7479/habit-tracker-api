@@ -1,0 +1,48 @@
+version: '3.8'
+
+services:
+  mongodb:
+    image: mongo:7.0
+    container_name: habit-tracker-mongo
+    restart: unless-stopped
+    ports:
+      - "27017:27017"
+    environment:
+      MONGO_INITDB_DATABASE: habit-tracker
+    volumes:
+      - mongodb_data:/data/db
+    networks:
+      - habit-tracker-network
+    healthcheck:
+      test: echo 'db.runCommand("ping").ok' | mongosh localhost:27017/test --quiet
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  backend:
+    build: .
+    container_name: habit-tracker-api
+    restart: unless-stopped
+    ports:
+      - "3000:3000"
+    environment:
+      - NODE_ENV=production
+      - PORT=3000
+      - MONGODB_URI=mongodb://mongodb:27017/habit-tracker
+      - JWT_SECRET=your-super-secret-jwt-key-change-this-in-production
+    depends_on:
+      mongodb:
+        condition: service_healthy
+    networks:
+      - habit-tracker-network
+    volumes:
+      - ./src:/app/src
+      - /app/node_modules
+
+volumes:
+  mongodb_data:
+    driver: local
+
+networks:
+  habit-tracker-network:
+    driver: bridge
